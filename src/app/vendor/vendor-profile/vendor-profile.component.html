@@ -1,0 +1,131 @@
+<div class="container-fluid">
+    <!-- start page title -->
+    <div class="account-pages my-3 pt-sm-0">
+        <div class="container">
+          <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6 col-xl-6">
+              <div class="card overflow-hidden">
+                <div class="bg-soft bg-primary">
+                  <div class="row">
+                    <div class="col-5">
+                      <div class="text-primary p-5">
+                        <h5 class="text-primary">Vendor Profile</h5>
+                      </div>
+                    </div>
+                    <div class="col-5 align-self-end">
+                      <img src="assets/images/profile-img.png" alt="" class="img-fluid">
+                    </div>
+                </div>            
+                </div>
+                <div class="align-self-end">
+                    <button type="button" class="btn bg-light btn-rounded profile-user-wid" (click)="openModal(edit,profile)"><i class="bx bx-edit-alt"></i></button>
+                    </div>
+                <div class="card-body pt-0">
+  
+                    <div>
+                    <a routerLink="/dashboard">
+                      <div class="avatar-md profile-user-wid mb-4">
+                        <span class="avatar-title rounded-circle bg-light">
+                          <img src="assets/images/users/download.jpg" alt="" class="rounded-circle" height="34">
+                        </span>
+                      </div>
+                    </a>
+                  </div>
+                  <div class="p-1">
+                    <div class="row">
+                        <div class="col-sm-12">
+                      <div class="mb-2">
+                        <label for="username" class="form-label"> First Name</label>
+                        <label for="username" class="form-control bg-light ">{{profile.fname}}</label>
+                      </div>
+                      <div class="mb-2">
+                        <label for="username" class="form-label"> Last Name</label>
+                        <label for="username" class="form-control bg-light">{{profile.lname}}</label>
+                      </div>
+                      <div class="mb-2">
+                        <label for="username" class="form-label">Mobile No</label>
+                        <label for="username" class="form-control bg-light">{{profile.mobile}}</label>
+                      </div>
+                      <div class="mb-2">
+                        <label for="username" class="form-label">Mail ID</label>
+                        <label for="username" class="form-control bg-light">{{profile.mail}}</label>
+                      </div>
+                      </div>
+                  </div>
+                   
+                  </div>
+                </div>
+              </div>
+              <!-- end card -->
+              <ng-template #edit role="document" let-modal>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="modal-header">
+                            <h5 class="modal-title mt-0">Update Profile</h5>
+                            <button type="button" class="btn-close" aria-hidden="true" (click)="modal.dismiss('Cross click')"></button>
+                        </div>
+                <form class="needs-validation" name="signupForm" [formGroup]="signupForm" (ngSubmit)="onSubmit()"
+                novalidate>
+
+                <ngb-alert type="success" *ngIf="successmsg" [dismissible]="false">Updated successfull.
+                </ngb-alert>
+
+                <ngb-alert type="danger" *ngIf="error" [dismissible]="false">{{ error }}</ngb-alert>
+                <div class="row">
+                  <div class="col-sm-12 mt-4">
+                <div class="mb-2">
+                  <label for="username" class="form-label"> First Name</label>
+
+                  <input type="text"  class="form-control" formControlName="username" 
+                    [ngClass]="{ 'is-invalid': submitted && f.username.errors }" id="firstname"
+                    placeholder="Enter firstname" />
+
+                  <div *ngIf="submitted && f.username.errors" class="invalid-feedback">
+                    <div *ngIf="f.username.errors.required">First Name is required</div>
+                  </div>
+                </div>
+                <div class="mb-2">
+                  <label for="username" class="form-label">Last Name</label>
+
+                  <input type="text" formControlName="username"  class="form-control"
+                    [ngClass]="{ 'is-invalid': submitted && f.username.errors }" id="lastname"
+                    placeholder="Enter lastname" />
+
+                  <div *ngIf="submitted && f.username.errors" class="invalid-feedback">
+                    <div *ngIf="f.username.errors.required">Last Name is required</div>
+                  </div>
+                </div>
+                <div class="mb-2">
+                  <label for="username" class="form-label">Mobile No</label>
+                  <label for="username" class="form-control">{{profile.mobile}}</label>  
+                </div>
+                <div class="mb-2">
+                    <label for="email" class="form-label">Email</label>
+  
+                    <input type="email" formControlName="email"  class="form-control"
+                      [ngClass]="{ 'is-invalid': submitted && f.email.errors }" id="email" placeholder="Email" />
+  
+                    <div *ngIf="submitted && f.email.errors" class="invalid-feedback">
+                      <div *ngIf="f.email.errors.required">Email is required</div>
+                      <div *ngIf="f.email.errors.email">Email must be a valid email address</div>
+                    </div>
+                  </div>
+                </div>
+            </div>
+                <div class="mt-4 d-grid">
+                  <button class="btn btn-primary" type="submit">Update</button>
+                </div>
+              </form>
+              </div>
+              </div>
+              </ng-template>
+            </div> <!-- end col -->
+
+        </div>
+          
+          <!-- end row -->
+        </div>
+        <!-- end container -->
+      </div>
+    <!-- end page title -->
+</div> <!-- container-fluid -->

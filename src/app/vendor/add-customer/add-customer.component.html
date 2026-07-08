@@ -1,0 +1,173 @@
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-body">
+                  <h4 class="card-title">Customer Details</h4>
+                  <div class="mb-12 row">
+                    <div class="col-md-4">
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="Search ..." aria-label="Recipient's username">
+                          </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="input-group-append">
+                            <button class="btn btn-primary" type="submit"><i class="mdi mdi-magnify"></i></button>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="text-sm-end">
+                            <button type="button"   (click)="openModal(add)" class="btn btn-primary  mb-2 me-2"><i class="mdi mdi-plus mr-1"></i>
+                                Add New Customer</button>
+                        </div>
+                      </div>
+                    </div> 
+                 
+                  <div class="table-responsive">
+                    <table class="table mb-0 mt-4">
+        
+                      <thead class="table-light">
+                        <tr>
+                          <th>ID</th>
+                          <th>Fist Name</th>
+                          <th>Last Name</th>
+                          <th>Mobile No</th>
+                          <th>Mail ID</th>
+                          <th>Shop Name</th>
+                          <th>Address</th>
+                          <th>Footer Text</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let data of customer">
+                          <th scope="row">{{data.sno}}</th>
+                          <td>{{data.fname}}</td>
+                          <td>{{data.lname}}</td>
+                          <td>{{data.mobile}}</td>
+                          <td>{{data.mail}}</td>
+                          <td>{{data.shop}}</td>
+                          <td>
+                              {{data.address1}},
+                              {{data.address2}}
+                          </td>
+                          <td>{{data.footer}}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+
+                    <ng-template #add role="document" let-modal>
+                        <div class="card">
+                            <div class="card-body">
+                              <h4 class="card-title">Add Customer</h4>
+                              <p class="card-title-desc">Fill all information below</p>
+                              <form [formGroup]="productForm" (ngSubmit)="validSubmit()">
+                                <div class="row">
+                                  <div class="col-sm-6">
+                                    <div class="mb-3">
+                                      <label for="productname">First Name</label>
+                                      <input id="productname" name="productname" type="text" class="form-control" formControlName="name"
+                                        [ngClass]="{'is-invalid': submit && form.name.errors}">
+                                      <div *ngIf="submit && form.name.errors" class="invalid-feedback">
+                                        <span *ngIf="form.name.errors.required">First Name is required.</span>
+                                      </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="productname">Last Name</label>
+                                        <input id="productname" name="productname" type="text" class="form-control" formControlName="name"
+                                          [ngClass]="{'is-invalid': submit && form.name.errors}">
+                                        <div *ngIf="submit && form.name.errors" class="invalid-feedback">
+                                          <span *ngIf="form.name.errors.required">Last Name is required.</span>
+                                        </div>
+                                      </div>
+                                      <div class="mb-3">
+                                        <label for="productname">Mobile No</label>
+                                        <input id="productname" name="productname" type="number" class="form-control" formControlName="name"
+                                          [ngClass]="{'is-invalid': submit && form.name.errors}">
+                                        <div *ngIf="submit && form.name.errors" class="invalid-feedback">
+                                          <span *ngIf="form.name.errors.required">Mobile No is required.</span>
+                                        </div>
+                                      </div>
+
+                                  </div>
+                                  <div class="col-sm-6">
+                                     <div class="mb-3">
+                                      <label for="productname">Email</label>
+                                      <input id="productname" name="productname" type="text" class="form-control" formControlName="name"
+                                        [ngClass]="{'is-invalid': submit && form.name.errors}">
+                                      <div *ngIf="submit && form.name.errors" class="invalid-feedback">
+                                        <span *ngIf="form.name.errors.required">Email is required.</span>
+                                      </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="productname">Password</label>
+                                        <input id="productname" name="productname" type="password" class="form-control" formControlName="name"
+                                          [ngClass]="{'is-invalid': submit && form.name.errors}">
+                                        <div *ngIf="submit && form.name.errors" class="invalid-feedback">
+                                          <span *ngIf="form.name.errors.required">Password is required.</span>
+                                        </div>
+                                      </div>
+                                      <div class="mb-3">
+                                        <label for="productname">Confirm Password</label>
+                                        <input id="productname" name="productname" type="password" class="form-control" formControlName="name"
+                                          [ngClass]="{'is-invalid': submit && form.name.errors}">
+                                        <div *ngIf="submit && form.name.errors" class="invalid-feedback">
+                                          <span *ngIf="form.name.errors.required">Confirm Password is required.</span>
+                                        </div>
+                                      </div>
+                                  </div>
+                                  <div class="col-sm-12">
+                                    <div class="mb-3 mt-2">
+                                        <h5 >Shop Information</h5>
+                                      </div>
+                                  </div>
+                                  <div class="col-sm-6">
+                                    <div class="mb-3">
+                                        <label for="productname">Shop Name</label>
+                                        <input id="productname" name="productname" type="text" class="form-control" formControlName="name"
+                                          [ngClass]="{'is-invalid': submit && form.name.errors}">
+                                        <div *ngIf="submit && form.name.errors" class="invalid-feedback">
+                                          <span *ngIf="form.name.errors.required">Shop Name is required.</span>
+                                        </div>
+                                      </div>
+                                      <div class="mb-3">
+                                        <label for="productname">Footer</label>
+                                        <input id="productname" name="productname" type="text" class="form-control" formControlName="name"
+                                          [ngClass]="{'is-invalid': submit && form.name.errors}">
+                                        <div *ngIf="submit && form.name.errors" class="invalid-feedback">
+                                          <span *ngIf="form.name.errors.required">Footer is required.</span>
+                                        </div>
+                                      </div>
+                                  </div>
+                                  <div class="col-sm-6">
+                                    <div class="mb-3">
+                                        <label for="productname">Address 1</label>
+                                        <input id="productname" name="productname" type="text" class="form-control" formControlName="name"
+                                          [ngClass]="{'is-invalid': submit && form.name.errors}">
+                                        <div *ngIf="submit && form.name.errors" class="invalid-feedback">
+                                          <span *ngIf="form.name.errors.required">Address 1 is required.</span>
+                                        </div>
+                                      </div> 
+                                      <div class="mb-3">
+                                        <label for="productname">Address 2</label>
+                                        <input id="productname" name="productname" type="text" class="form-control" formControlName="name"
+                                          [ngClass]="{'is-invalid': submit && form.name.errors}">
+                                        <div *ngIf="submit && form.name.errors" class="invalid-feedback">
+                                          <span *ngIf="form.name.errors.required">Address 2 is required.</span>
+                                        </div>
+                                      </div>
+                                </div>
+                                </div>
+                                <div class="d-flex flex-wrap gap-2 mt-2">
+                                  <button type="submit" class="btn btn-primary">Add Customer</button>
+                                  <button type="button" (click)="modal.dismiss('Cross click')" class="btn btn-secondary">Cancel</button>
+                                </div>
+                              </form>
+                            </div>
+                          </div>
+                    </ng-template>
+                  </div>
+                </div>
+              </div>
+        </div>
+    </div>
+</div>
